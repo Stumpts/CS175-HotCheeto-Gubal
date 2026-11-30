@@ -358,6 +358,26 @@ class MainActivity : AppCompatActivity() {
             ).apply { setMargins(0, 0, 0, 14) }
             card.layoutParams = params
 
+            // Temporary cover block until real book cover images are available.
+            val cover = TextView(this).apply {
+                text = book.title.trim().take(2).uppercase()
+                textSize = 22f
+                gravity = Gravity.CENTER
+                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.white))
+                setTypeface(null, android.graphics.Typeface.BOLD)
+                background = GradientDrawable().apply {
+                    val coverColors = listOf(R.color.green, R.color.cyan, R.color.grey_green)
+                    setColor(ContextCompat.getColor(
+                        this@MainActivity,
+                        coverColors[Math.abs(book.title.hashCode()) % coverColors.size]
+                    ))
+                    cornerRadius = 16f
+                }
+            }
+            cover.layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 86
+            ).apply { bottomMargin = 16 }
+
             val title = TextView(this).apply {
                 text = book.title
                 textSize = 18f
@@ -383,10 +403,15 @@ class MainActivity : AppCompatActivity() {
             val status = TextView(this).apply {
                 text = statusLabel
                 textSize = 13f
-                setTextColor(ContextCompat.getColor(
-                    this@MainActivity,
-                    if (book.available) R.color.available_green else R.color.checked_out_orange
-                ))
+                setPadding(12, 6, 12, 6)
+                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.white))
+                background = GradientDrawable().apply {
+                    setColor(ContextCompat.getColor(
+                        this@MainActivity,
+                        if (book.available) R.color.available_green else R.color.checked_out_orange
+                    ))
+                    cornerRadius = 24f
+                }
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
             bottomRow.addView(status)
@@ -395,6 +420,10 @@ class MainActivity : AppCompatActivity() {
                 val button = Button(this).apply {
                     text = if (book.available) "Check Out" else "Check In"
                     isAllCaps = false
+                    backgroundTintList = android.content.res.ColorStateList.valueOf(
+                        ContextCompat.getColor(this@MainActivity, R.color.green)
+                    )
+                    setTextColor(ContextCompat.getColor(this@MainActivity, R.color.white))
                     setOnClickListener {
                         openEmployeeCirculation(book.rfidTag)
                     }
@@ -402,6 +431,7 @@ class MainActivity : AppCompatActivity() {
                 bottomRow.addView(button)
             }
 
+            card.addView(cover)
             card.addView(title)
             card.addView(author)
             card.addView(bottomRow)
