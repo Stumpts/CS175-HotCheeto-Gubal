@@ -25,12 +25,12 @@
 
     <color name="text_green">#2b431f</color>
     <color name="muted_text_green">#445b38</color>
-    <color name="background_green">#cedec4</color>
-    <color name="background_green2">#A5BE88</color>
-    <color name="button_green">#5a8e71</color>
-    <color name="button_green2">#5a8e71</color>
+    <color name="background_green">#CFDEC4</color>
+    <color name="background_green2">#A2C291</color>
+    <color name="button_green">#6AA76B</color>
+    <color name="button_green2">#5F9C92</color>
 
-    <color name="entry">#F4EADA</color>
+    <color name="entry">#F2F1D6</color>
 
 
 
