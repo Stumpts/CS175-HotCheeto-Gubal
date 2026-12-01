@@ -23,6 +23,12 @@
     <color name="low_sat_green">#a3c28f</color>
     <color name="grey_green">#5a8e71</color>
 
+    <color name="text_green">#2b431f</color>
+    <color name="muted_text_green">#445b38</color>
+    <color name="background_green">#cedec4</color>
+    <color name="background_green2">#A5BE88</color>
+    <color name="button_green">#5a8e71</color>
+
 
 
 

@@ -14,7 +14,7 @@
         android:paddingTop="20dp"
         android:paddingEnd="20dp"
         android:paddingBottom="16dp"
-        android:background="@color/white"
+        android:background="@color/background_green2"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -23,7 +23,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/back_to_catalog"
-            android:textSize="13sp" />
+            android:textSize="13sp"
+            android:backgroundTint="@color/button_green"
+            android:fontFamily="@font/alegreya"/>
 
         <TextView
             android:layout_width="0dp"
@@ -31,9 +33,10 @@
             android:layout_weight="1"
             android:layout_marginStart="12dp"
             android:text="@string/rfid_scanner_title"
-            android:textColor="@color/navy"
+            android:textColor="@color/text_green"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:fontFamily="@font/alegreya"/>
     </LinearLayout>
 
     <ScrollView
@@ -46,13 +49,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="20dp"
+            android:background="@color/background_green">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="RFID / NFC READER"
-                android:textColor="@color/blue"
+                android:textColor="@color/muted_text_green"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -61,9 +65,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Scan Book Tag"
-                android:textColor="@color/navy"
+                android:textColor="@color/text_green"
                 android:textSize="28sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/alegreya"/>
 
             <!-- Reader Status Card -->
             <LinearLayout
@@ -74,17 +79,19 @@
                 android:background="@color/white"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:padding="24dp"
+                android:backgroundTint="@color/background_green2">
 
                 <TextView
                     android:id="@+id/rfid_status_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/rfid_ready_title"
-                    android:textColor="@color/navy"
+                    android:textColor="@color/text_green"
                     android:textSize="20sp"
                     android:textStyle="bold"
-                    android:gravity="center" />
+                    android:gravity="center"
+                    android:fontFamily="@font/alegreya"/>
 
                 <TextView
                     android:id="@+id/rfid_status_subtitle"
@@ -92,9 +99,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="@string/rfid_ready_subtitle"
-                    android:textColor="@color/muted_text"
+                    android:textColor="@color/muted_text_green"
                     android:textSize="14sp"
-                    android:gravity="center" />
+                    android:gravity="center"
+                    android:fontFamily="@font/alegreya"/>
             </LinearLayout>
 
             <!-- Scanned Tag Details Card (Hidden until a tag is read) -->
@@ -103,7 +111,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:background="@color/white"
+                android:background="@color/background_green"
                 android:orientation="vertical"
                 android:padding="20dp"
                 android:visibility="gone">
@@ -152,14 +160,18 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:backgroundTint="@color/button_green"
+                        android:fontFamily="@font/alegreya"
                         android:text="Check Out" />
 
                     <Button
                         android:id="@+id/action_search_book_button"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="@color/button_green"
+                        android:fontFamily="@font/alegreya"
                         android:text="View in Catalog" />
                 </LinearLayout>
             </LinearLayout>
@@ -170,17 +182,19 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:text="Manual or Demo Tag Read"
-                android:textColor="@color/navy"
+                android:textColor="@color/text_green"
                 android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/alegreya"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Enter a tag UID or tap a sample book tag below to test scanning:"
-                android:textColor="@color/muted_text"
-                android:textSize="13sp" />
+                android:textColor="@color/muted_text_green"
+                android:textSize="13sp"
+                android:fontFamily="@font/alegreya"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -197,14 +211,17 @@
                     android:hint="@string/manual_tag_hint"
                     android:inputType="textCapCharacters"
                     android:padding="12dp"
-                    android:singleLine="true" />
+                    android:singleLine="true"
+                    android:fontFamily="@font/alegreya"/>
 
                 <Button
                     android:id="@+id/manual_read_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="@string/read_tag_button" />
+                    android:text="@string/read_tag_button"
+                    android:backgroundTint="@color/button_green"
+                    android:fontFamily="@font/alegreya"/>
             </LinearLayout>
 
             <LinearLayout

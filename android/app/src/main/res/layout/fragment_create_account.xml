@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".CreateAccountFragment">
+    tools:context=".CreateAccountFragment"
+    android:background="@color/background_green">
 
     <ImageView
         android:id="@+id/imageView"
@@ -12,7 +13,7 @@
         android:layout_height="148dp"
         android:layout_marginTop="64dp"
         android:contentDescription="@string/login_image_content_description"
-        android:src="@drawable/icon"
+        android:src="@drawable/gubal_nautilus"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -27,7 +28,9 @@
         android:inputType="text"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageView" />
+        app:layout_constraintTop_toBottomOf="@+id/imageView"
+        android:fontFamily="@font/alegreya"
+        android:textColor="@color/muted_text_green"/>
 
     <EditText
         android:id="@+id/emailField"
@@ -39,7 +42,9 @@
         android:inputType="textEmailAddress"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/usernameField" />
+        app:layout_constraintTop_toBottomOf="@+id/usernameField"
+        android:fontFamily="@font/alegreya"
+        android:textColor="@color/muted_text_green"/>
 
     <EditText
         android:id="@+id/editTextTextPassword"
@@ -52,28 +57,32 @@
         android:inputType="textPassword"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/emailField" />
+        app:layout_constraintTop_toBottomOf="@+id/emailField"
+        android:fontFamily="@font/alegreya"
+        android:textColor="@color/muted_text_green"/>
 
     <Button
         android:id="@+id/submitCreateAccountButton"
         android:layout_width="wrap_content"
         android:layout_height="42dp"
         android:layout_marginTop="28dp"
-        android:backgroundTint="@color/cyan"
+        android:backgroundTint="@color/button_green"
         android:text="@string/create_account"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextPassword" />
+        app:layout_constraintTop_toBottomOf="@+id/editTextTextPassword"
+        android:fontFamily="@font/alegreya"/>
 
     <Button
         android:id="@+id/backToLoginButton"
         android:layout_width="wrap_content"
         android:layout_height="42dp"
         android:layout_marginTop="12dp"
-        android:backgroundTint="@color/navy"
+        android:backgroundTint="@color/button_green"
         android:text="@string/back_to_login"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/submitCreateAccountButton" />
+        app:layout_constraintTop_toBottomOf="@+id/submitCreateAccountButton"
+        android:fontFamily="@font/alegreya" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

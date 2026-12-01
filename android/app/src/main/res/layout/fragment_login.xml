@@ -4,9 +4,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background_green"
     tools:context=".LoginFragment">
 
     <!-- TODO: Update blank fragment layout -->
+
 
 
     <ImageView
@@ -15,7 +17,7 @@
         android:layout_height="148dp"
         android:layout_marginTop="84dp"
         android:contentDescription="@string/login_image_content_description"
-        android:src="@drawable/icon"
+        android:src="@drawable/gubal_nautilus"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
@@ -34,7 +36,8 @@
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageView"
-        app:layout_constraintVertical_bias="0.43" />
+        app:layout_constraintVertical_bias="0.43"
+        android:fontFamily="@font/alegreya"/>
 
     <EditText
         android:id="@+id/editTextTextPassword"
@@ -48,28 +51,31 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/usernameField" />
+        app:layout_constraintTop_toBottomOf="@id/usernameField"
+        android:fontFamily="@font/alegreya"/>
 
     <Button
         android:id="@+id/loginButton"
         android:layout_width="93dp"
         android:layout_height="42dp"
-        android:layout_marginTop="32dp"
-        android:backgroundTint="@color/cyan"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="@color/button_green"
         android:text="@string/login_button"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.191"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextPassword" />
+        app:layout_constraintTop_toBottomOf="@+id/editTextTextPassword"
+        android:fontFamily="@font/alegreya"/>
 
     <Button
         android:id="@+id/createAccountButton"
         android:layout_width="wrap_content"
         android:layout_height="42dp"
-        android:backgroundTint="@color/cyan"
+        android:layout_marginTop="72dp"
+        android:backgroundTint="@color/button_green"
         android:text="@string/create_account"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/loginButton"
-        app:layout_constraintTop_toTopOf="@+id/loginButton" />
+        app:layout_constraintEnd_toEndOf="@+id/loginButton"
+        app:layout_constraintStart_toStartOf="@+id/loginButton"
+        app:layout_constraintTop_toTopOf="@+id/loginButton"
+        android:fontFamily="@font/alegreya"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
