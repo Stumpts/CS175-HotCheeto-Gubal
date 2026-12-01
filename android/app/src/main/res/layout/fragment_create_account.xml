@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/page_background"
+    android:background="@color/background_green"
     tools:context=".CreateAccountFragment">
 
     <LinearLayout
@@ -19,7 +19,7 @@
             android:layout_height="112dp"
             android:contentDescription="@string/login_image_content_description"
             android:scaleType="centerInside"
-            android:src="@drawable/icon" />
+            android:src="@drawable/gubal_nautilus" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -28,15 +28,17 @@
             android:text="Create an account"
             android:textColor="@color/navy"
             android:textSize="28sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:fontFamily="@font/alegreya"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:text="Join The Great Gubal Library"
-            android:textColor="@color/muted_text"
-            android:textSize="14sp" />
+            android:textColor="@color/muted_text_green"
+            android:textSize="14sp"
+            android:fontFamily="@font/alegreya"/>
 
         <EditText
         android:id="@+id/usernameField"
@@ -48,7 +50,9 @@
         android:hint="@string/username_field_hint"
         android:inputType="text"
             android:textColor="@color/card_title"
-            android:textColorHint="@color/muted_text" />
+            android:textColorHint="@color/muted_text"
+        android:fontFamily="@font/alegreya"
+            android:backgroundTint="@color/entry"/>
 
         <EditText
         android:id="@+id/emailField"
@@ -60,7 +64,9 @@
         android:hint="@string/email_field_hint"
         android:inputType="textEmailAddress"
             android:textColor="@color/card_title"
-            android:textColorHint="@color/muted_text" />
+            android:textColorHint="@color/muted_text"
+            android:fontFamily="@font/alegreya"
+            android:backgroundTint="@color/entry"/>
 
         <EditText
         android:id="@+id/editTextTextPassword"
@@ -72,26 +78,30 @@
             android:hint="@string/password_field_hint"
             android:inputType="textPassword"
             android:textColor="@color/card_title"
-            android:textColorHint="@color/muted_text" />
+            android:textColorHint="@color/muted_text"
+            android:fontFamily="@font/alegreya"
+            android:backgroundTint="@color/entry"/>
 
         <Button
         android:id="@+id/submitCreateAccountButton"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/green"
+            android:backgroundTint="@color/button_green"
             android:text="@string/create_account"
             android:textColor="@color/white"
-            android:textAllCaps="false" />
+            android:textAllCaps="false"
+            android:fontFamily="@font/alegreya"/>
 
         <Button
         android:id="@+id/backToLoginButton"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="10dp"
-            android:backgroundTint="@color/cyan"
+            android:backgroundTint="@color/button_green"
             android:text="@string/back_to_login"
             android:textColor="@color/white"
-            android:textAllCaps="false" />
+            android:textAllCaps="false"
+            android:fontFamily="@font/alegreya"/>
     </LinearLayout>
 </ScrollView>

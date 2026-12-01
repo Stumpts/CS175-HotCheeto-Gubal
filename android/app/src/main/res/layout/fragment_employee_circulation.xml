@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/page_background"
+    android:background="@color/background_green"
     android:fillViewport="true">
 
     <LinearLayout
@@ -15,18 +15,20 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/employee_circulation_eyebrow"
-            android:textColor="@color/blue"
+            android:textColor="@color/text_green"
             android:textSize="12sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:fontFamily="@font/alegreya"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/employee_circulation_title"
-            android:textColor="@color/navy"
+            android:textColor="@color/text_green"
             android:textSize="28sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:fontFamily="@font/alegreya"/>
 
         <!-- Mode Selector: Check Out vs Check In -->
         <LinearLayout
@@ -40,10 +42,11 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:backgroundTint="@color/green"
+                android:backgroundTint="@color/button_green"
                 android:text="@string/employee_mode_checkout"
                 android:textAllCaps="false"
-                android:textColor="@color/white" />
+                android:textColor="@color/white"
+                android:fontFamily="@font/alegreya"/>
 
             <Button
                 android:id="@+id/mode_checkin_button"
@@ -51,10 +54,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:backgroundTint="@color/grey_green"
+                android:backgroundTint="@color/button_green"
                 android:text="@string/employee_mode_checkin"
                 android:textAllCaps="false"
-                android:textColor="@color/white" />
+                android:textColor="@color/white"
+                android:fontFamily="@font/alegreya"/>
         </LinearLayout>
 
         <!-- Reader Status Card (matches RFID Scanner) -->
@@ -74,9 +78,10 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/rfid_ready_title"
-                android:textColor="@color/navy"
+                android:textColor="@color/text_green"
                 android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/alegreya"/>
 
             <TextView
                 android:id="@+id/employee_rfid_status_subtitle"
@@ -85,8 +90,9 @@
                 android:layout_marginTop="8dp"
                 android:gravity="center"
                 android:text="@string/rfid_ready_subtitle"
-                android:textColor="@color/muted_text"
-                android:textSize="14sp" />
+                android:textColor="@color/muted_text_green"
+                android:textSize="14sp"
+                android:fontFamily="@font/alegreya"/>
         </LinearLayout>
 
         <!-- Borrower Input (Shown in Check Out mode) -->
@@ -97,15 +103,17 @@
             android:layout_marginTop="16dp"
             android:background="@drawable/bg_card"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="16dp"
+            >
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/employee_borrower_label"
-                android:textColor="@color/navy"
+                android:textColor="@color/text_green"
                 android:textSize="14sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/alegreya"/>
 
             <EditText
                 android:id="@+id/borrower_username_input"
@@ -118,7 +126,9 @@
                 android:padding="12dp"
                 android:singleLine="true"
                 android:textColor="@color/card_title"
-                android:textColorHint="@color/muted_text" />
+                android:textColorHint="@color/muted_text_green"
+                android:fontFamily="@font/alegreya"
+                android:backgroundTint="@color/entry"/>
         </LinearLayout>
 
         <!-- Scanned / Looked-Up Book Copy Card (Hidden until lookup/scan) -->
@@ -185,7 +195,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/green"
+                    android:backgroundTint="@color/button_green"
+                    android:fontFamily="@font/alegreya"
                     android:text="@string/employee_mode_checkout"
                     android:textAllCaps="false"
                     android:textColor="@color/white" />
@@ -195,7 +206,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:backgroundTint="@color/cyan"
+                    android:backgroundTint="@color/button_green2"
+                    android:fontFamily="@font/alegreya"
                     android:text="@string/employee_clear_button"
                     android:textAllCaps="false"
                     android:textColor="@color/white" />
@@ -208,17 +220,19 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="@string/employee_manual_title"
-            android:textColor="@color/navy"
+            android:textColor="@color/text_green"
             android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:fontFamily="@font/alegreya"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/employee_manual_subtitle"
-            android:textColor="@color/muted_text"
-            android:textSize="13sp" />
+            android:textColor="@color/muted_text_green"
+            android:textSize="13sp"
+            android:fontFamily="@font/alegreya"/>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -238,17 +252,20 @@
                 android:padding="12dp"
                 android:singleLine="true"
                 android:textColor="@color/card_title"
-                android:textColorHint="@color/muted_text" />
+                android:textColorHint="@color/muted_text"
+                android:backgroundTint="@color/entry"
+                android:fontFamily="@font/alegreya"/>
 
             <Button
                 android:id="@+id/manual_lookup_button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:backgroundTint="@color/green"
+                android:backgroundTint="@color/button_green"
                 android:text="@string/employee_lookup_button"
                 android:textAllCaps="false"
-                android:textColor="@color/white" />
+                android:textColor="@color/white"
+                android:fontFamily="@font/alegreya"/>
         </LinearLayout>
 
         <TextView
@@ -258,7 +275,8 @@
             android:text="@string/employee_copies_heading"
             android:textColor="@color/navy"
             android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:fontFamily="@font/alegreya"/>
 
         <LinearLayout
             android:id="@+id/copies_container"

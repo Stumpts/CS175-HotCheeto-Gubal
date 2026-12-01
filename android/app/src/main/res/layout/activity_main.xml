@@ -20,7 +20,7 @@
             android:paddingEnd="20dp"
             android:paddingBottom="16dp"
             android:gravity="center_vertical"
-            android:background="@color/white"
+            android:background="@color/background_green2"
             android:orientation="horizontal">
 
             <ImageView
@@ -29,14 +29,14 @@
                 android:layout_marginEnd="10dp"
                 android:contentDescription="@string/login_image_content_description"
                 android:scaleType="centerInside"
-                android:src="@drawable/icon" />
+                android:src="@drawable/gubal_nautilus" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="The Great Gubal Library"
-                android:textColor="@color/navy"
+                android:textColor="@color/text_green"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -46,7 +46,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="12dp"
                 android:text="Guest"
-                android:textColor="@color/muted_text"
+                android:textColor="@color/muted_text_green"
                 android:textSize="14sp" />
 
             <ImageButton
@@ -56,7 +56,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/open_menu"
                 android:src="@android:drawable/ic_menu_sort_by_size"
-                app:tint="@color/navy" />
+                app:tint="@color/text_green" />
         </LinearLayout>
 
         <FrameLayout
@@ -71,7 +71,8 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:fillViewport="true">
+            android:fillViewport="true"
+            android:background="@color/background_green">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -83,7 +84,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="BOOK CATALOG"
-                    android:textColor="@color/blue"
+                    android:textColor="@color/muted_text_green"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -92,7 +93,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="Book Catalog"
-                    android:textColor="@color/navy"
+                    android:textColor="@color/text_green"
                     android:textSize="30sp"
                     android:textStyle="bold" />
 
@@ -102,7 +103,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:backgroundTint="@color/green"
+                    android:backgroundTint="@color/button_green"
                     android:text="@string/open_rfid_scanner"
                     android:textColor="@color/white"
                     android:textAllCaps="false" />
@@ -124,7 +125,8 @@
                         android:minHeight="48dp"
                         android:paddingStart="12dp"
                         android:paddingEnd="12dp"
-                        android:spinnerMode="dropdown" />
+                        android:spinnerMode="dropdown"
+                        android:backgroundTint="@color/entry"/>
 
                     <EditText
                         android:id="@+id/search_input"
@@ -136,8 +138,10 @@
                         android:inputType="text"
                         android:padding="14dp"
                         android:textColor="@color/card_title"
-                        android:textColorHint="@color/muted_text"
-                        android:singleLine="true" />
+                        android:textColorHint="@color/muted_text_green"
+                        android:singleLine="true"
+                        android:fontFamily="@font/alegreya"
+                        android:backgroundTint="@color/entry"/>
                 </LinearLayout>
 
                 <TextView
@@ -145,9 +149,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="28dp"
                     android:text="Search and browse available books."
-                    android:textColor="@color/navy"
+                    android:textColor="@color/text_green"
                     android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:fontFamily="@font/alegreya"/>
 
                 <!-- Book cards are added here by MainActivity. -->
                 <LinearLayout
@@ -164,18 +169,39 @@
                     android:padding="24dp"
                     android:gravity="center"
                     android:text="No books matched your search."
-                    android:textColor="@color/muted_text"
-                    android:visibility="gone" />
+                    android:textColor="@color/muted_text_green"
+                    android:visibility="gone"
+                    android:fontFamily=""/>
             </LinearLayout>
         </ScrollView>
     </LinearLayout>
 
-    <com.google.android.material.navigation.NavigationView
-        android:id="@+id/nav_view"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="end"
-        android:background="@color/white"
-        app:menu="@menu/drawer_menu" />
+        android:orientation="vertical"
+        android:background="@color/background_green">
+
+        <com.google.android.material.navigation.NavigationView
+            android:id="@+id/nav_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            app:menu="@menu/drawer_menu"
+            app:itemTextAppearance="@style/NavigationMenuText"
+            app:itemTextColor="@color/nav_item_text_color"
+            app:itemBackground="@drawable/nav_item_background" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:src="@drawable/gubal_nautilus"
+            android:scaleType="fitCenter"
+            android:layout_margin="12dp"
+            android:contentDescription="@null" />
+
+    </LinearLayout>
 
 </androidx.drawerlayout.widget.DrawerLayout>
