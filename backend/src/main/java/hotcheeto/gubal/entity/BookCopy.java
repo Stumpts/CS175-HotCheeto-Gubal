@@ -15,14 +15,23 @@ public class BookCopy {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String barcode;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(nullable = false)
-    private Book book_id;
+    @JoinColumn(nullable = false, name = "book_id")
+    private Book book;
 
-    enum availability {
+    @Enumerated(EnumType.STRING)
+    @Column(name = "availability")
+    @Builder.Default
+    private Availability availability = Availability.AVAILABLE;
+
+    public Availability getEffectiveAvailability() {
+        return availability != null ? availability : Availability.AVAILABLE;
+    }
+
+    public enum Availability {
         AVAILABLE,
         CHECKED_OUT,
         MISSING,

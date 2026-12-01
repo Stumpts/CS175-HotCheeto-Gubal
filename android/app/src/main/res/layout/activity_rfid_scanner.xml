@@ -22,9 +22,11 @@
             android:id="@+id/back_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/back_to_catalog"
-            android:textSize="13sp"
             android:backgroundTint="@color/button_green"
+            android:text="@string/back_to_catalog"
+            android:textColor="@color/white"
+            android:textAllCaps="false"
+            android:textSize="13sp"
             android:fontFamily="@font/alegreya"/>
 
         <TextView
@@ -58,14 +60,15 @@
                 android:text="RFID / NFC READER"
                 android:textColor="@color/muted_text_green"
                 android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:fontFamily="@font/alegreya"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Scan Book Tag"
-                android:textColor="@color/text_green"
+                android:textColor="@color/navy"
                 android:textSize="28sp"
                 android:textStyle="bold"
                 android:fontFamily="@font/alegreya"/>
@@ -76,11 +79,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:background="@color/white"
+                android:background="@drawable/bg_card"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="24dp"
-                android:backgroundTint="@color/background_green2">
+                android:padding="24dp">
 
                 <TextView
                     android:id="@+id/rfid_status_title"
@@ -111,7 +113,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:background="@color/background_green"
+                android:background="@drawable/bg_card"
                 android:orientation="vertical"
                 android:padding="20dp"
                 android:visibility="gone">
@@ -160,18 +162,20 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:backgroundTint="@color/button_green"
-                        android:fontFamily="@font/alegreya"
+                        android:backgroundTint="@color/green"
+                        android:textColor="@color/white"
+                        android:textAllCaps="false"
                         android:text="Check Out" />
 
                     <Button
                         android:id="@+id/action_search_book_button"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
                         android:layout_weight="1"
-                        android:backgroundTint="@color/button_green"
-                        android:fontFamily="@font/alegreya"
+                        android:layout_marginStart="10dp"
+                        android:backgroundTint="@color/cyan"
+                        android:textColor="@color/white"
+                        android:textAllCaps="false"
                         android:text="View in Catalog" />
                 </LinearLayout>
             </LinearLayout>
@@ -182,7 +186,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:text="Manual or Demo Tag Read"
-                android:textColor="@color/text_green"
+                android:textColor="@color/navy"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:fontFamily="@font/alegreya"/>
@@ -192,7 +196,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Enter a tag UID or tap a sample book tag below to test scanning:"
-                android:textColor="@color/muted_text_green"
+                android:textColor="@color/muted_text"
                 android:textSize="13sp"
                 android:fontFamily="@font/alegreya"/>
 
@@ -207,20 +211,23 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/blue"
+                    android:background="@drawable/bg_input"
                     android:hint="@string/manual_tag_hint"
                     android:inputType="textCapCharacters"
                     android:padding="12dp"
                     android:singleLine="true"
-                    android:fontFamily="@font/alegreya"/>
+                    android:fontFamily="@font/alegreya"
+                    android:backgroundTint="@color/entry"/>
 
                 <Button
                     android:id="@+id/manual_read_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="@string/read_tag_button"
                     android:backgroundTint="@color/button_green"
+                    android:textColor="@color/white"
+                    android:textAllCaps="false"
+                    android:text="@string/read_tag_button"
                     android:fontFamily="@font/alegreya"/>
             </LinearLayout>
 

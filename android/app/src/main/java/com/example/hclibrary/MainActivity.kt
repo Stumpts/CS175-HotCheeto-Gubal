@@ -7,10 +7,13 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -23,28 +26,40 @@ import androidx.core.content.ContextCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 import android.view.ViewGroup
+import org.json.JSONArray
+import java.net.HttpURLConnection
+import java.net.URL
+import java.net.URLEncoder
 
 class MainActivity : AppCompatActivity() {
     data class Book(
         val title: String,
         val author: String,
         var available: Boolean,
-        val rfidTag: String
+        val rfidTag: String,
+        val isbn: String = "",
+        val copyCount: Int = 1,
+        val availableCount: Int = if (available) 1 else 0
     )
 
     companion object {
-        // Temporary catalog data until a database is connected.
+        // Catalog data populated from backend (with initial fallback items).
         val books = mutableListOf(
-            Book("The Great Gatsby", "F. Scott Fitzgerald", true, "E0:04:01:00:1A:2B"),
-            Book("To Kill a Mockingbird", "Harper Lee", true, "E0:04:01:00:3C:4D"),
-            Book("The Hobbit", "J.R.R. Tolkien", false, "E0:04:01:00:5E:6F"),
-            Book("Pride and Prejudice", "Jane Austen", true, "E0:04:01:00:7A:8B"),
-            Book("1984", "George Orwell", true, "E0:04:01:00:9C:0D"),
-            Book("The Alchemist", "Paulo Coelho", false, "E0:04:01:00:1E:2F")
+            Book("The Great Gatsby", "F. Scott Fitzgerald", true, "E0:04:01:00:1A:2B", "9780743273565"),
+            Book("To Kill a Mockingbird", "Harper Lee", true, "E0:04:01:00:3C:4D", "9780061120084"),
+            Book("The Hobbit", "J.R.R. Tolkien", false, "E0:04:01:00:5E:6F", "9780547928227"),
+            Book("Pride and Prejudice", "Jane Austen", true, "E0:04:01:00:7A:8B", "9780141439518"),
+            Book("1984", "George Orwell", true, "E0:04:01:00:9C:0D", "9780451524935"),
+            Book("The Alchemist", "Paulo Coelho", false, "E0:04:01:00:1E:2F", "9780062315007")
         )
     }
 
     private var loggedInUser: String? = null
+    private var loggedInRole: String? = null
+    private val isEmployee: Boolean
+        get() = loggedInRole.equals("EMPLOYEE", ignoreCase = true)
+
+    private val searchCategories = listOf("Title", "Author", "ISBN")
 
     private val rfidScannerLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -58,7 +73,7 @@ class MainActivity : AppCompatActivity() {
                 return@registerForActivityResult
             }
         }
-        renderBooks(searchInput.text?.toString().orEmpty())
+        fetchBooksFromBackend(searchInput.text?.toString().orEmpty())
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,6 +89,7 @@ class MainActivity : AppCompatActivity() {
         // Set up the right-side navigation drawer and menu button.
         val drawerLayout = findViewById<DrawerLayout>(R.id.drawer_layout)
         val navView = findViewById<NavigationView>(R.id.nav_view)
+        updateNavigationMenuVisibility(navView)
         val menuButton = findViewById<ImageButton>(R.id.menu_button)
 
         menuButton.setOnClickListener {
@@ -84,7 +100,7 @@ class MainActivity : AppCompatActivity() {
             when (menuItem.itemId) {
                 R.id.nav_search -> {
                     showCatalogPage()
-                    menuItem.isChecked = true
+                    setActiveDrawerItem(navView, R.id.nav_search)
                 }
                 R.id.nav_login -> {
                     if (loggedInUser != null) {
@@ -95,7 +111,29 @@ class MainActivity : AppCompatActivity() {
                         supportFragmentManager.beginTransaction()
                             .replace(R.id.fragment_container, LoginFragment())
                             .commit()
-                        menuItem.isChecked = true
+                        setActiveDrawerItem(navView, R.id.nav_login)
+                    }
+                }
+                R.id.nav_account -> {
+                    if (loggedInUser == null) {
+                        Toast.makeText(this, "Please log in first", Toast.LENGTH_SHORT).show()
+                    } else {
+                        findViewById<View>(R.id.catalog_container).visibility = View.GONE
+                        findViewById<View>(R.id.fragment_container).visibility = View.VISIBLE
+                        supportFragmentManager.beginTransaction()
+                            .replace(
+                                R.id.fragment_container,
+                                AccountFragment.newInstance(loggedInUser!!, loggedInRole ?: "BORROWER")
+                            )
+                            .commit()
+                        setActiveDrawerItem(navView, R.id.nav_account)
+                    }
+                }
+                R.id.nav_employee_circulation -> {
+                    if (!isEmployee || loggedInUser == null) {
+                        Toast.makeText(this, "Employee privileges are required", Toast.LENGTH_SHORT).show()
+                    } else {
+                        openEmployeeCirculation(null)
                     }
                 }
             }
@@ -105,17 +143,40 @@ class MainActivity : AppCompatActivity() {
 
         // Open the RFID Scanner menu when the button is clicked.
         findViewById<Button>(R.id.open_rfid_scanner_button).setOnClickListener {
-            val intent = Intent(this, RfidScannerActivity::class.java)
+            val intent = Intent(this, RfidScannerActivity::class.java).apply {
+                putExtra(RfidScannerActivity.EXTRA_IS_EMPLOYEE, isEmployee)
+                putExtra(RfidScannerActivity.EXTRA_EMPLOYEE_USERNAME, loggedInUser)
+            }
             rfidScannerLauncher.launch(intent)
         }
 
-        // Set up the catalog and search input.
+        // Set up the category dropdown spinner and search input.
         val searchInput = findViewById<EditText>(R.id.search_input)
-        renderBooks("")
+        val categorySpinner = findViewById<Spinner>(R.id.search_category_spinner)
+
+        val spinnerAdapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            searchCategories
+        ).apply {
+            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        }
+        categorySpinner.adapter = spinnerAdapter
+
+        categorySpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val selected = searchCategories[position]
+                searchInput.hint = "Search by ${selected.lowercase()}..."
+                fetchBooksFromBackend(searchInput.text?.toString().orEmpty())
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+        }
+
         searchInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                renderBooks(s?.toString().orEmpty())
+                fetchBooksFromBackend(s?.toString().orEmpty())
             }
             override fun afterTextChanged(s: Editable?) = Unit
         })
@@ -123,27 +184,68 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        val searchInput = findViewById<EditText>(R.id.search_input)
-        renderBooks(searchInput?.text?.toString().orEmpty())
+        refreshCatalog()
     }
 
-    fun onLoginSuccess(username: String) {
+    fun refreshCatalog() {
+        val searchInput = findViewById<EditText>(R.id.search_input)
+        fetchBooksFromBackend(searchInput?.text?.toString().orEmpty())
+    }
+
+    @JvmOverloads
+    fun onLoginSuccess(username: String, role: String = "BORROWER") {
         loggedInUser = username
-        findViewById<TextView>(R.id.user_status_text).text = username
+        loggedInRole = role
+        findViewById<TextView>(R.id.user_status_text).text =
+            if (isEmployee) "$username (Employee)" else username
         val navView = findViewById<NavigationView>(R.id.nav_view)
+        updateNavigationMenuVisibility(navView)
         navView.menu.findItem(R.id.nav_login)?.title = getString(R.string.menu_logout)
-        navView.setCheckedItem(R.id.nav_search)
+        setActiveDrawerItem(navView, R.id.nav_search)
         showCatalogPage()
     }
 
     private fun onLogout() {
         loggedInUser = null
+        loggedInRole = null
         findViewById<TextView>(R.id.user_status_text).text = "Guest"
         val navView = findViewById<NavigationView>(R.id.nav_view)
+        updateNavigationMenuVisibility(navView)
         navView.menu.findItem(R.id.nav_login)?.title = getString(R.string.menu_login)
-        navView.setCheckedItem(R.id.nav_search)
+        setActiveDrawerItem(navView, R.id.nav_search)
         showCatalogPage()
         Toast.makeText(this, "Logged out", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun updateNavigationMenuVisibility(navView: NavigationView) {
+        navView.menu.findItem(R.id.nav_account)?.isVisible = loggedInUser != null
+        navView.menu.findItem(R.id.nav_employee_section)?.isVisible = isEmployee
+    }
+
+    private fun setActiveDrawerItem(navView: NavigationView, activeItemId: Int) {
+        val allIds = listOf(
+            R.id.nav_account,
+            R.id.nav_search,
+            R.id.nav_employee_circulation,
+            R.id.nav_login
+        )
+        allIds.forEach { id ->
+            navView.menu.findItem(id)?.isChecked = (id == activeItemId)
+        }
+    }
+
+    private fun openEmployeeCirculation(initialBarcode: String?) {
+        val employee = loggedInUser ?: return
+        findViewById<View>(R.id.catalog_container).visibility = View.GONE
+        findViewById<View>(R.id.fragment_container).visibility = View.VISIBLE
+        supportFragmentManager.beginTransaction()
+            .replace(
+                R.id.fragment_container,
+                EmployeeCirculationFragment.newInstance(employee, initialBarcode)
+            )
+            .commit()
+        val navView = findViewById<NavigationView>(R.id.nav_view)
+        setActiveDrawerItem(navView, R.id.nav_employee_circulation)
     }
 
     private fun showCatalogPage() {
@@ -152,20 +254,95 @@ class MainActivity : AppCompatActivity() {
         supportFragmentManager.findFragmentById(R.id.fragment_container)?.let {
             supportFragmentManager.beginTransaction().remove(it).commit()
         }
+        refreshCatalog()
     }
 
-    private fun renderBooks(query: String) {
+    private fun getSelectedSearchType(): String {
+        val spinner = findViewById<Spinner>(R.id.search_category_spinner)
+        return (spinner?.selectedItem as? String)?.lowercase() ?: "title"
+    }
+
+    private fun fetchBooksFromBackend(query: String) {
+        val type = getSelectedSearchType()
+        Thread {
+            var conn: HttpURLConnection? = null
+            try {
+                val encodedQuery = URLEncoder.encode(query.trim(), "UTF-8")
+                val url = URL("${ApiConfig.getBaseUrl()}/api/books/search?type=$type&query=$encodedQuery")
+                conn = (url.openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    setRequestProperty("Accept", "application/json")
+                    connectTimeout = 3000
+                    readTimeout = 3000
+                }
+                if (conn.responseCode in 200..299) {
+                    val response = conn.inputStream.bufferedReader().use { it.readText() }
+                    val jsonArray = JSONArray(response)
+                    val fetchedBooks = mutableListOf<Book>()
+                    for (i in 0 until jsonArray.length()) {
+                        val obj = jsonArray.getJSONObject(i)
+                        val copyCount = obj.optInt("copyCount", 1)
+                        val availableCount = obj.optInt("availableCount", copyCount)
+                        val isbn = obj.optString("isbn", "")
+                        val barcodes = obj.optJSONArray("barcodes")
+                        val primaryTag = if (barcodes != null && barcodes.length() > 0) {
+                            barcodes.optString(0, isbn)
+                        } else {
+                            isbn
+                        }
+                        fetchedBooks.add(
+                            Book(
+                                title = obj.optString("title"),
+                                author = obj.optString("author"),
+                                available = availableCount > 0,
+                                rfidTag = primaryTag,
+                                isbn = isbn,
+                                copyCount = copyCount,
+                                availableCount = availableCount
+                            )
+                        )
+                    }
+                    runOnUiThread {
+                        books.clear()
+                        books.addAll(fetchedBooks)
+                        renderBooks(fetchedBooks)
+                    }
+                } else {
+                    runOnUiThread { renderLocalFallback(type, query) }
+                }
+            } catch (_: Exception) {
+                runOnUiThread { renderLocalFallback(type, query) }
+            } finally {
+                conn?.disconnect()
+            }
+        }.start()
+    }
+
+    private fun renderLocalFallback(type: String, query: String) {
+        val normalized = query.trim().lowercase()
+        val filtered = if (normalized.isEmpty()) {
+            books
+        } else {
+            books.filter { book ->
+                when (type) {
+                    "author" -> book.author.lowercase().contains(normalized)
+                    "isbn" -> book.isbn.lowercase().contains(normalized) ||
+                            book.rfidTag.lowercase().contains(normalized)
+                    else -> book.title.lowercase().contains(normalized)
+                }
+            }
+        }
+        renderBooks(filtered)
+    }
+
+    private fun renderBooks(bookItems: List<Book>) {
         // Display books matching the search query.
         val list = findViewById<LinearLayout>(R.id.book_list)
         val emptyState = findViewById<TextView>(R.id.empty_state)
         list.removeAllViews()
-        val normalized = query.trim().lowercase()
-        val filtered = books.filter {
-            "${it.title} ${it.author} ${it.rfidTag}".lowercase().contains(normalized)
-        }
 
-        emptyState.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
-        filtered.forEach { book ->
+        emptyState.visibility = if (bookItems.isEmpty()) View.VISIBLE else View.GONE
+        bookItems.forEach { book ->
             val card = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(20, 18, 20, 18)
@@ -180,6 +357,26 @@ class MainActivity : AppCompatActivity() {
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { setMargins(0, 0, 0, 14) }
             card.layoutParams = params
+
+            // Temporary cover block until real book cover images are available.
+            val cover = TextView(this).apply {
+                text = book.title.trim().take(2).uppercase()
+                textSize = 22f
+                gravity = Gravity.CENTER
+                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.white))
+                setTypeface(null, android.graphics.Typeface.BOLD)
+                background = GradientDrawable().apply {
+                    val coverColors = listOf(R.color.green, R.color.cyan, R.color.grey_green)
+                    setColor(ContextCompat.getColor(
+                        this@MainActivity,
+                        coverColors[Math.abs(book.title.hashCode()) % coverColors.size]
+                    ))
+                    cornerRadius = 16f
+                }
+            }
+            cover.layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 86
+            ).apply { bottomMargin = 16 }
 
             val title = TextView(this).apply {
                 text = book.title
@@ -197,25 +394,44 @@ class MainActivity : AppCompatActivity() {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
             }
+            val statusLabel = when {
+                book.available && book.copyCount > 1 ->
+                    "● Available (${book.availableCount}/${book.copyCount})"
+                book.available -> "● Available"
+                else -> "● Checked out"
+            }
             val status = TextView(this).apply {
-                text = if (book.available) "● Available" else "● Checked out"
+                text = statusLabel
                 textSize = 13f
-                setTextColor(ContextCompat.getColor(
-                    this@MainActivity,
-                    if (book.available) R.color.available_green else R.color.checked_out_orange
-                ))
+                setPadding(12, 6, 12, 6)
+                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.white))
+                background = GradientDrawable().apply {
+                    setColor(ContextCompat.getColor(
+                        this@MainActivity,
+                        if (book.available) R.color.available_green else R.color.checked_out_orange
+                    ))
+                    cornerRadius = 24f
+                }
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
-            val button = Button(this).apply {
-                text = if (book.available) "Check Out" else "Check In"
-                setOnClickListener {
-                    // Toggle the selected book between checked out and checked in.
-                    book.available = !book.available
-                    renderBooks(query)
-                }
-            }
             bottomRow.addView(status)
-            bottomRow.addView(button)
+
+            if (isEmployee) {
+                val button = Button(this).apply {
+                    text = if (book.available) "Check Out" else "Check In"
+                    isAllCaps = false
+                    backgroundTintList = android.content.res.ColorStateList.valueOf(
+                        ContextCompat.getColor(this@MainActivity, R.color.green)
+                    )
+                    setTextColor(ContextCompat.getColor(this@MainActivity, R.color.white))
+                    setOnClickListener {
+                        openEmployeeCirculation(book.rfidTag)
+                    }
+                }
+                bottomRow.addView(button)
+            }
+
+            card.addView(cover)
             card.addView(title)
             card.addView(author)
             card.addView(bottomRow)

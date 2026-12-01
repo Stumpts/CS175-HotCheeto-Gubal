@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:background="@color/background_green">
+        android:background="@color/page_background">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -23,31 +23,22 @@
             android:background="@color/background_green2"
             android:orientation="horizontal">
 
-            <LinearLayout
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="10dp"
+                android:contentDescription="@string/login_image_content_description"
+                android:scaleType="centerInside"
+                android:src="@drawable/gubal_nautilus" />
+
+            <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/gubal_nautilus"
-                    android:scaleType="fitCenter"
-                    android:layout_marginEnd="10dp"
-                    android:contentDescription="@null" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Gubal"
-                    android:textColor="@color/text_green"
-                    android:textSize="25sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/alegreya" />
-
-            </LinearLayout>
+                android:text="The Great Gubal Library"
+                android:textColor="@color/text_green"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/user_status_text"
@@ -65,7 +56,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/open_menu"
                 android:src="@android:drawable/ic_menu_sort_by_size"
-                app:tint="@color/muted_text_green" />
+                app:tint="@color/text_green" />
         </LinearLayout>
 
         <FrameLayout
@@ -80,7 +71,8 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:fillViewport="true">
+            android:fillViewport="true"
+            android:background="@color/background_green">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -94,8 +86,7 @@
                     android:text="BOOK CATALOG"
                     android:textColor="@color/muted_text_green"
                     android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/alegreya"/>
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -104,8 +95,7 @@
                     android:text="Book Catalog"
                     android:textColor="@color/text_green"
                     android:textSize="30sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/alegreya"/>
+                    android:textStyle="bold" />
 
                 <!-- Button to open the RFID Scanner menu. -->
                 <Button
@@ -113,22 +103,46 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="@string/open_rfid_scanner"
                     android:backgroundTint="@color/button_green"
-                    android:fontFamily="@font/alegreya"/>
+                    android:text="@string/open_rfid_scanner"
+                    android:textColor="@color/white"
+                    android:textAllCaps="false" />
 
-                <!-- Search field for book titles and authors. -->
-                <EditText
-                    android:id="@+id/search_input"
+                <!-- Search field and category dropdown for book titles, authors, and ISBN. -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:backgroundTint="@color/muted_text_green"
-                    android:hint="@string/search_hint"
-                    android:inputType="text"
-                    android:padding="14dp"
-                    android:singleLine="true"
-                    android:fontFamily="@font/alegreya"/>
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <Spinner
+                        android:id="@+id/search_category_spinner"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_input"
+                        android:minHeight="48dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:spinnerMode="dropdown"
+                        android:backgroundTint="@color/entry"/>
+
+                    <EditText
+                        android:id="@+id/search_input"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input"
+                        android:hint="@string/search_hint"
+                        android:inputType="text"
+                        android:padding="14dp"
+                        android:textColor="@color/card_title"
+                        android:textColorHint="@color/muted_text_green"
+                        android:singleLine="true"
+                        android:fontFamily="@font/alegreya"
+                        android:backgroundTint="@color/entry"/>
+                </LinearLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -136,7 +150,7 @@
                     android:layout_marginTop="28dp"
                     android:text="Search and browse available books."
                     android:textColor="@color/text_green"
-                    android:textSize="22sp"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     android:fontFamily="@font/alegreya"/>
 
@@ -152,12 +166,12 @@
                     android:id="@+id/empty_state"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/alegreya"
-                    android:gravity="center"
                     android:padding="24dp"
+                    android:gravity="center"
                     android:text="No books matched your search."
                     android:textColor="@color/muted_text_green"
-                    android:visibility="invisible" />
+                    android:visibility="gone"
+                    android:fontFamily=""/>
             </LinearLayout>
         </ScrollView>
     </LinearLayout>
@@ -183,7 +197,7 @@
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="120dp"
-            android:src="@drawable/gubal_logo"
+            android:src="@drawable/gubal_nautilus"
             android:scaleType="fitCenter"
             android:layout_margin="12dp"
             android:contentDescription="@null" />
