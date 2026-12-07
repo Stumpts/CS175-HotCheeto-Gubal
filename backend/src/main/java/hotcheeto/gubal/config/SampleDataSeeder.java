@@ -3,14 +3,18 @@ package hotcheeto.gubal.config;
 import hotcheeto.gubal.entity.Account;
 import hotcheeto.gubal.entity.Book;
 import hotcheeto.gubal.entity.BookCopy;
+import hotcheeto.gubal.entity.Checkout;
 import hotcheeto.gubal.repository.AccountRepo;
 import hotcheeto.gubal.repository.BookCopyRepo;
 import hotcheeto.gubal.repository.BookRepo;
+import hotcheeto.gubal.repository.CheckoutRepo;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Component
 public class SampleDataSeeder implements CommandLineRunner {
@@ -18,11 +22,18 @@ public class SampleDataSeeder implements CommandLineRunner {
     private final AccountRepo accountRepo;
     private final BookRepo bookRepo;
     private final BookCopyRepo bookCopyRepo;
+    private final CheckoutRepo checkoutRepo;
 
-    public SampleDataSeeder(AccountRepo accountRepo, BookRepo bookRepo, BookCopyRepo bookCopyRepo) {
+    public SampleDataSeeder(
+            AccountRepo accountRepo,
+            BookRepo bookRepo,
+            BookCopyRepo bookCopyRepo,
+            CheckoutRepo checkoutRepo
+    ) {
         this.accountRepo = accountRepo;
         this.bookRepo = bookRepo;
         this.bookCopyRepo = bookCopyRepo;
+        this.checkoutRepo = checkoutRepo;
     }
 
     @Override
@@ -30,6 +41,7 @@ public class SampleDataSeeder implements CommandLineRunner {
     public void run(String... args) {
         seedAccounts();
         seedBooksAndCopies();
+        ensureCopyAvailabilityInitialized();
     }
 
     private void seedAccounts() {
@@ -89,8 +101,31 @@ public class SampleDataSeeder implements CommandLineRunner {
                     BookCopy.builder()
                             .barcode(barcode)
                             .book(savedBook)
+                            .availability(BookCopy.Availability.AVAILABLE)
                             .build()
             );
+        }
+    }
+
+    private void ensureCopyAvailabilityInitialized() {
+        Set<Long> activeCheckedOutCopyIds = new HashSet<>();
+        for (Checkout checkout : checkoutRepo.findByReturnedIsNull()) {
+            if (checkout.getBook() != null && checkout.getBook().getId() != null) {
+                activeCheckedOutCopyIds.add(checkout.getBook().getId());
+            }
+        }
+
+        for (BookCopy copy : bookCopyRepo.findAll()) {
+            boolean isCheckedOut = copy.getId() != null && activeCheckedOutCopyIds.contains(copy.getId());
+            if (isCheckedOut) {
+                if (copy.getAvailability() != BookCopy.Availability.CHECKED_OUT) {
+                    copy.setAvailability(BookCopy.Availability.CHECKED_OUT);
+                    bookCopyRepo.save(copy);
+                }
+            } else if (copy.getAvailability() == null) {
+                copy.setAvailability(BookCopy.Availability.AVAILABLE);
+                bookCopyRepo.save(copy);
+            }
         }
     }
 }

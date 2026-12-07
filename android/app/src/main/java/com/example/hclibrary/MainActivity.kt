@@ -1,6 +1,9 @@
 package com.example.hclibrary
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.graphics.drawable.GradientDrawable
 import android.text.Editable
@@ -43,15 +46,8 @@ class MainActivity : AppCompatActivity() {
     )
 
     companion object {
-        // Catalog data populated from backend (with initial fallback items).
-        val books = mutableListOf(
-            Book("The Great Gatsby", "F. Scott Fitzgerald", true, "E0:04:01:00:1A:2B", "9780743273565"),
-            Book("To Kill a Mockingbird", "Harper Lee", true, "E0:04:01:00:3C:4D", "9780061120084"),
-            Book("The Hobbit", "J.R.R. Tolkien", false, "E0:04:01:00:5E:6F", "9780547928227"),
-            Book("Pride and Prejudice", "Jane Austen", true, "E0:04:01:00:7A:8B", "9780141439518"),
-            Book("1984", "George Orwell", true, "E0:04:01:00:9C:0D", "9780451524935"),
-            Book("The Alchemist", "Paulo Coelho", false, "E0:04:01:00:1E:2F", "9780062315007")
-        )
+        // Catalog data populated from backend.
+        val books = mutableListOf<Book>()
     }
 
     private var loggedInUser: String? = null
@@ -76,10 +72,19 @@ class MainActivity : AppCompatActivity() {
         fetchBooksFromBackend(searchInput.text?.toString().orEmpty())
     }
 
+    private val localNetworkPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            refreshCatalog()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+        requestLocalNetworkPermissionIfNeeded()
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -185,6 +190,17 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         refreshCatalog()
+    }
+
+    private fun requestLocalNetworkPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= 37 &&
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_LOCAL_NETWORK
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
+        }
     }
 
     fun refreshCatalog() {
