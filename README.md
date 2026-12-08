@@ -1,7 +1,7 @@
 # The Great Gubal Library (Gubal)
 
 # APK 
-will insert here when done
+Gubal.apk
 
 # Backlog
 https://docs.google.com/spreadsheets/d/1DZtwCDgbRVlNgeLq0JVAzFUxL9Lv2uM38SWk99F2V30/edit?usp=sharing
